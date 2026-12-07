@@ -7,12 +7,15 @@ import aws.sdk.kotlin.hll.dynamodbmapper.items.AttributeDescriptor
 import aws.sdk.kotlin.hll.dynamodbmapper.items.ItemConverter
 import aws.sdk.kotlin.hll.dynamodbmapper.items.ItemSchema
 import aws.sdk.kotlin.hll.dynamodbmapper.items.KeySpec
+import aws.sdk.kotlin.hll.dynamodbmapper.items.KeyType
 import aws.sdk.kotlin.hll.dynamodbmapper.items.SimpleItemConverter
 import aws.sdk.kotlin.hll.dynamodbmapper.model.Table
-import aws.sdk.kotlin.hll.dynamodbmapper.values.NullableConverter
-import aws.sdk.kotlin.hll.dynamodbmapper.values.collections.ListConverter
-import aws.sdk.kotlin.hll.dynamodbmapper.values.scalars.StringConverter
-import aws.smithy.kotlin.runtime.ExperimentalApi
+import aws.sdk.kotlin.hll.dynamodbmapper.values.NullableValueConverter
+import aws.sdk.kotlin.hll.dynamodbmapper.values.collections.ListValueConverter
+import aws.sdk.kotlin.hll.dynamodbmapper.values.scalars.StringValueConverter
+import aws.smithy.kotlin.runtime.GeneratedApi
+import aws.smithy.kotlin.runtime.collections.Attributes
+import aws.smithy.kotlin.runtime.collections.emptyAttributes
 import persistence.dynamo.BasketSizeDynamo
 import persistence.dynamo.ProductTypeDynamo
 import kotlin.collections.List
@@ -20,15 +23,22 @@ import kotlin.collections.List
 /**
  * A DSL-style builder for instances of [ProductTypeDynamo]
  */
-@ExperimentalApi
+@GeneratedApi
 internal class ProductTypeDynamoBuilder {
+    @GeneratedApi
     internal var pk: String? = null
+    @GeneratedApi
     internal var sk: String? = null
+    @GeneratedApi
     internal var supportedBasketSizes: List<BasketSizeDynamo>? = null
+    @GeneratedApi
     internal var name: String? = null
+    @GeneratedApi
     internal var description: String? = null
+    @GeneratedApi
     internal var itemTypes: String? = null
 
+    @GeneratedApi
     internal fun build(): ProductTypeDynamo {
         val pk = requireNotNull(pk) { "Missing value for pk" }
         val sk = requireNotNull(sk) { "Missing value for sk" }
@@ -48,7 +58,7 @@ internal class ProductTypeDynamoBuilder {
     }
 }
 
-@ExperimentalApi
+@GeneratedApi
 internal object ProductTypeDynamoConverter : ItemConverter<ProductTypeDynamo> by SimpleItemConverter(
     builderFactory = ::ProductTypeDynamoBuilder,
     build = ProductTypeDynamoBuilder::build,
@@ -57,50 +67,51 @@ internal object ProductTypeDynamoConverter : ItemConverter<ProductTypeDynamo> by
             "pk",
             ProductTypeDynamo::pk,
             ProductTypeDynamoBuilder::pk::set,
-            StringConverter,
+            StringValueConverter,
         ),
         AttributeDescriptor(
             "sk",
             ProductTypeDynamo::sk,
             ProductTypeDynamoBuilder::sk::set,
-            StringConverter,
+            StringValueConverter,
         ),
         AttributeDescriptor(
             "supported_basket_sizes",
             ProductTypeDynamo::supportedBasketSizes,
             ProductTypeDynamoBuilder::supportedBasketSizes::set,
-            ListConverter(BasketSizeDynamoValueConverter),
+            ListValueConverter(BasketSizeDynamoValueConverter),
         ),
         AttributeDescriptor(
             "name",
             ProductTypeDynamo::name,
             ProductTypeDynamoBuilder::name::set,
-            StringConverter,
+            StringValueConverter,
         ),
         AttributeDescriptor(
             "description",
             ProductTypeDynamo::description,
             ProductTypeDynamoBuilder::description::set,
-            NullableConverter(StringConverter),
+            NullableValueConverter(StringValueConverter),
         ),
         AttributeDescriptor(
             "item_types",
             ProductTypeDynamo::itemTypes,
             ProductTypeDynamoBuilder::itemTypes::set,
-            NullableConverter(StringConverter),
+            NullableValueConverter(StringValueConverter),
         ),
     ),
 )
 
-@ExperimentalApi
-internal object ProductTypeDynamoSchema : ItemSchema.CompositeKey<ProductTypeDynamo, String, String> {
+@GeneratedApi
+internal object ProductTypeDynamoSchema : ItemSchema.CompositeKey<ProductTypeDynamo, KeyType.Key1<String>, KeyType.Key1<String>> {
     override val converter: ProductTypeDynamoConverter = ProductTypeDynamoConverter
-    override val partitionKey: KeySpec<String> = aws.sdk.kotlin.hll.dynamodbmapper.items.KeySpec.String("pk")
-    override val sortKey: KeySpec<String> = aws.sdk.kotlin.hll.dynamodbmapper.items.KeySpec.String("sk")
+    override val partitionKey: KeySpec.Key1<String> = KeySpec.string("pk")
+    override val sortKey: KeySpec.Key1<String> = KeySpec.string("sk")
+    override val attributes: Attributes = emptyAttributes()
 }
 
 /**
  * Returns a reference to a table named [name] containing items representing [ProductTypeDynamo]
  */
-@ExperimentalApi
-internal fun DynamoDbMapper.getProductTypeDynamoTable(name: String): Table.CompositeKey<ProductTypeDynamo, String, String> = getTable(name, ProductTypeDynamoSchema)
+@GeneratedApi
+internal fun DynamoDbMapper.getProductTypeDynamoTable(name: String): Table.CompositeKey<ProductTypeDynamo, KeyType.Key1<String>, KeyType.Key1<String>> = getTable(name, ProductTypeDynamoSchema)
