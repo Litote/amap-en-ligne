@@ -5,6 +5,6 @@
 #   cd front && flutter build web --wasm
 #   docker buildx build -f back/deploy/jvm/prod/web.Dockerfile \
 #     --build-context conf=back/deploy/jvm/prod -t amap-en-ligne-web front/build/web
-FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 COPY --from=conf nginx.conf /etc/nginx/conf.d/default.conf
 COPY . /usr/share/nginx/html
