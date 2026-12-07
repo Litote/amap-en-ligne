@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: front
 
@@ -82,7 +82,7 @@ jobs:
 
       # exact Terraform version, and init with the committed lock file only
       - name: Set up Terraform
-        uses: Litote/ci/.github/actions/setup-terraform@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-terraform@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           state-bucket: ${{ vars.TF_STATE_BUCKET }}
 
