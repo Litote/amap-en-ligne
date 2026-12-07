@@ -7,22 +7,27 @@ import aws.sdk.kotlin.hll.dynamodbmapper.items.AttributeDescriptor
 import aws.sdk.kotlin.hll.dynamodbmapper.items.ItemConverter
 import aws.sdk.kotlin.hll.dynamodbmapper.items.ItemSchema
 import aws.sdk.kotlin.hll.dynamodbmapper.items.KeySpec
+import aws.sdk.kotlin.hll.dynamodbmapper.items.KeyType
 import aws.sdk.kotlin.hll.dynamodbmapper.items.SimpleItemConverter
 import aws.sdk.kotlin.hll.dynamodbmapper.model.Table
-import aws.sdk.kotlin.hll.dynamodbmapper.values.ItemToValueConverter
+import aws.sdk.kotlin.hll.dynamodbmapper.values.ItemValueConverter
 import aws.sdk.kotlin.hll.dynamodbmapper.values.ValueConverter
-import aws.sdk.kotlin.hll.dynamodbmapper.values.scalars.StringConverter
-import aws.sdk.kotlin.hll.mapping.core.converters.andThenTo
-import aws.smithy.kotlin.runtime.ExperimentalApi
+import aws.sdk.kotlin.hll.dynamodbmapper.values.scalars.StringValueConverter
+import aws.sdk.kotlin.hll.mapping.core.converters.ConverterChain
+import aws.smithy.kotlin.runtime.GeneratedApi
+import aws.smithy.kotlin.runtime.collections.Attributes
+import aws.smithy.kotlin.runtime.collections.emptyAttributes
 import persistence.dynamo.BasketSizeDynamo
 
 /**
  * A DSL-style builder for instances of [BasketSizeDynamo]
  */
-@ExperimentalApi
+@GeneratedApi
 internal class BasketSizeDynamoBuilder {
+    @GeneratedApi
     internal var name: String? = null
 
+    @GeneratedApi
     internal fun build(): BasketSizeDynamo {
         val name = requireNotNull(name) { "Missing value for name" }
 
@@ -32,7 +37,7 @@ internal class BasketSizeDynamoBuilder {
     }
 }
 
-@ExperimentalApi
+@GeneratedApi
 internal object BasketSizeDynamoConverter : ItemConverter<BasketSizeDynamo> by SimpleItemConverter(
     builderFactory = ::BasketSizeDynamoBuilder,
     build = BasketSizeDynamoBuilder::build,
@@ -41,22 +46,23 @@ internal object BasketSizeDynamoConverter : ItemConverter<BasketSizeDynamo> by S
             "name",
             BasketSizeDynamo::name,
             BasketSizeDynamoBuilder::name::set,
-            StringConverter,
+            StringValueConverter,
         ),
     ),
 )
 
-@ExperimentalApi
-internal val BasketSizeDynamoValueConverter : ValueConverter<BasketSizeDynamo> = BasketSizeDynamoConverter.andThenTo(ItemToValueConverter)
+@GeneratedApi
+internal val BasketSizeDynamoValueConverter: ValueConverter<BasketSizeDynamo> = ConverterChain(BasketSizeDynamoConverter, ItemValueConverter)
 
-@ExperimentalApi
-internal object BasketSizeDynamoSchema : ItemSchema.PartitionKey<BasketSizeDynamo, String> {
+@GeneratedApi
+internal object BasketSizeDynamoSchema : ItemSchema.PartitionKey<BasketSizeDynamo, KeyType.Key1<String>> {
     override val converter: BasketSizeDynamoConverter = BasketSizeDynamoConverter
-    override val partitionKey: KeySpec<String> = aws.sdk.kotlin.hll.dynamodbmapper.items.KeySpec.String("name")
+    override val partitionKey: KeySpec.Key1<String> = KeySpec.string("name")
+    override val attributes: Attributes = emptyAttributes()
 }
 
 /**
  * Returns a reference to a table named [name] containing items representing [BasketSizeDynamo]
  */
-@ExperimentalApi
-internal fun DynamoDbMapper.getBasketSizeDynamoTable(name: String): Table.PartitionKey<BasketSizeDynamo, String> = getTable(name, BasketSizeDynamoSchema)
+@GeneratedApi
+internal fun DynamoDbMapper.getBasketSizeDynamoTable(name: String): Table.PartitionKey<BasketSizeDynamo, KeyType.Key1<String>> = getTable(name, BasketSizeDynamoSchema)
