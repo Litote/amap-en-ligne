@@ -68,7 +68,7 @@ jobs:
 
       # GraalVM CE 25 and Gradle
       - name: Set up GraalVM and Gradle
-        uses: Litote/ci/.github/actions/setup-graalvm@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-graalvm@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -79,7 +79,7 @@ jobs:
       # The ZIP must match the Terraform `lambda_architecture` (arm64): fail fast rather than deploy
       # functions that cannot start.
       - name: Check native binaries are arm64
-        uses: Litote/ci/.github/actions/check-native-arch@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/check-native-arch@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: back/deploy/lambda/build/native/nativeCompile
           binaries: bootstrap libaws-crt-jni.so
@@ -121,7 +121,7 @@ jobs:
 
       # exact Terraform version, and init with the committed lock file only
       - name: Set up Terraform
-        uses: Litote/ci/.github/actions/setup-terraform@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-terraform@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           state-bucket: ${{ vars.TF_STATE_BUCKET }}
 
@@ -173,7 +173,7 @@ jobs:
 
       # exact Terraform version, and init with the committed lock file only
       - name: Set up Terraform
-        uses: Litote/ci/.github/actions/setup-terraform@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-terraform@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           state-bucket: ${{ vars.TF_STATE_BUCKET }}
 

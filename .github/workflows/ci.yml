@@ -53,7 +53,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/detect-changes@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/detect-changes@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         if: github.event_name == 'pull_request'
         id: detect-changes
         with:
@@ -80,7 +80,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -117,7 +117,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: front
 
@@ -135,7 +135,7 @@ jobs:
         working-directory: front
         run: flutter analyze --fatal-infos
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -170,12 +170,12 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: front
 
@@ -232,7 +232,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -315,7 +315,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -325,7 +325,7 @@ jobs:
       # issues + broken coverage attribution). Tests are NOT re-run here — coverage comes from
       # the downloaded lcov artifact; pub get only provides package resolution for the scan.
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: front
 
