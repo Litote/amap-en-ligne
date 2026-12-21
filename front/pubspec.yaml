@@ -57,7 +57,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   freezed: 4.0.1
-  http: 1.6.0
+  http: 1.7.0
   integration_test:
     sdk: flutter
   json_serializable: 6.15.2
