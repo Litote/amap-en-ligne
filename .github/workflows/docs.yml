@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       # MkDocs Material, pinned with hashes in the action (site/install.sh installs the same versions locally)
-      - uses: Litote/ci/.github/actions/setup-mkdocs@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
+      - uses: Litote/ci/.github/actions/setup-mkdocs@fc92e5dd8d7e62c6eb0b2010884b69f61c555a3e # v0.19.0
 
       - name: Build MkDocs
         working-directory: site
