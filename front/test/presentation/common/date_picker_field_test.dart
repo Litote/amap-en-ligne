@@ -195,10 +195,13 @@ void main() {
     testWidgets('the picker does not offer dates before firstDate', (
       tester,
     ) async {
+      // The picker opens on today once firstDate is past: keep it in the future
+      final now = DateTime.now();
+      final firstDate = DateTime(now.year + 1, now.month, 17);
       await pump(
         tester,
         controller: TextEditingController(),
-        firstDate: () => DateTime(2026, 12, 17),
+        firstDate: () => firstDate,
       );
 
       await tester.tap(find.byType(TextFormField));
@@ -207,8 +210,8 @@ void main() {
       final picker = tester.widget<CalendarDatePicker>(
         find.byType(CalendarDatePicker),
       );
-      expect(picker.firstDate, DateTime(2026, 12, 17));
-      expect(picker.initialDate, DateTime(2026, 12, 17));
+      expect(picker.firstDate, firstDate);
+      expect(picker.initialDate, firstDate);
     });
   });
 }
