@@ -58,8 +58,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
+      actions: read
       pages: write
       id-token: write
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        uses: Litote/ci/.github/actions/deploy-pages@4cae2ca2907ce8e974d75a580e0fba35481ec0ee # v0.20.0
