@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      artifact-name: ${{ steps.upload.outputs.artifact-name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # The guide is mounted in site/docs via a symlink;
@@ -37,14 +39,15 @@ jobs:
           persist-credentials: false
 
       # MkDocs Material, pinned with hashes in the action (site/install.sh installs the same versions locally)
-      - uses: Litote/ci/.github/actions/setup-mkdocs@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
+      - uses: Litote/ci/.github/actions/setup-mkdocs@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
 
       - name: Build MkDocs
         working-directory: site
         run: mkdocs build --strict
 
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - id: upload
+        if: github.event_name != 'pull_request'
+        uses: Litote/ci/.github/actions/upload-pages@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
         with:
           path: site/_build
 
@@ -63,4 +66,6 @@ jobs:
       id-token: write
     steps:
       - id: deployment
-        uses: Litote/ci/.github/actions/deploy-pages@4cae2ca2907ce8e974d75a580e0fba35481ec0ee # v0.20.0
+        uses: Litote/ci/.github/actions/deploy-pages@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
+        with:
+          artifact-name: ${{ needs.build.outputs.artifact-name }}
