@@ -6,12 +6,12 @@
 ### Features
 
 * **front:** add doc link on home ([05dd1ea](https://github.com/Litote/amap-en-ligne/commit/05dd1ea508d68bf147f96af62a94340768795670))
-* **infra:** run the Lambda functions on arm64 (Graviton) ([#109](https://github.com/Litote/amap-en-ligne/issues/109)) ([d2157c6](https://github.com/Litote/amap-en-ligne/commit/d2157c6089f885738a9eea55306c669e7dac9a32))
+* **infra:** run the Lambda functions on arm64 (Graviton) ([#109](https://github.com/Litote/amap-en-ligne/pull/109)) ([d2157c6](https://github.com/Litote/amap-en-ligne/commit/d2157c6089f885738a9eea55306c669e7dac9a32))
 
 
 ### Bug Fixes
 
-* **back:** reject unknown time zone ids with a SerializationException ([#253](https://github.com/Litote/amap-en-ligne/issues/253)) ([2752500](https://github.com/Litote/amap-en-ligne/commit/2752500cc5bc0569b5f4749949efadebed161b58))
+* **back:** reject unknown time zone ids with a SerializationException ([#253](https://github.com/Litote/amap-en-ligne/pull/253)) ([2752500](https://github.com/Litote/amap-en-ligne/commit/2752500cc5bc0569b5f4749949efadebed161b58))
 * close old delivery ([49f96a6](https://github.com/Litote/amap-en-ligne/commit/49f96a63892a3f15290b17c607fbdf86461ce752))
 * data availability for plain members ([56a16b1](https://github.com/Litote/amap-en-ligne/commit/56a16b1c853515dc3727845a7d4d9806c0ee64b3))
 * data availability for plain members [2] ([203f362](https://github.com/Litote/amap-en-ligne/commit/203f362021e940aa857120858981be34829d6fb5))
